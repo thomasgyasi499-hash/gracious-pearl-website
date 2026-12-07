@@ -1,0 +1,33 @@
+{
+  "id": "/admin",
+  "name": "Gracious Pearl Dashboard",
+  "short_name": "GP Dashboard",
+  "description": "Website dashboard for Gracious Pearl Driving Academy: new students, enquiries, photos and fees.",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#08382a",
+  "theme_color": "#08382a",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/img/admin-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/admin-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/admin-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

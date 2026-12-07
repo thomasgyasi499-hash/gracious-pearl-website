@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>WEBSITE DASHBOARD | Gracious Pearl Driving Academy</title>
+<meta name="theme-color" content="#08382a">
+<link rel="icon" href="/img/favicon.png">
+<link rel="manifest" href="/admin/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/admin-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GP Dashboard">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.GP_INSTALL=e;document.dispatchEvent(new Event("gpinstall"))});window.addEventListener("appinstalled",function(){window.GP_INSTALL=null;document.dispatchEvent(new Event("gpinstall"))});if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/admin-sw.js",{scope:"/admin"}).catch(function(){})})</script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
+<link rel="stylesheet" href="/admin/admin.css">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
+<script src="/js/firebase-config.js" defer></script>
+</head>
+<body>
+<div id="app"><p class="boot">Loading…</p></div>
+<script src="/js/chat-defaults.js" defer></script>
+<script src="/admin/admin.js" defer></script>
+</body>
+</html>
