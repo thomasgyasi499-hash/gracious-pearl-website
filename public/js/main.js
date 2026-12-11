@@ -114,4 +114,10 @@
   btn.addEventListener("click", function () { open = true; layout(); });
   try { new MutationObserver(function () { layout(); }).observe(grid, { childList: true }); } catch (e) {}
   layout();
+
+  // Optional photos: hide one if its file is missing (replaces inline onerror, which the security policy blocks)
+  Array.prototype.forEach.call(document.querySelectorAll("img[data-optional]"), function (im) {
+    var drop = function () { var p = im.closest("picture") || im; p.remove(); };
+    if (im.complete && im.naturalWidth === 0) drop(); else im.addEventListener("error", drop);
+  });
 })();

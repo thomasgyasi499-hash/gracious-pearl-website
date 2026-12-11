@@ -103,9 +103,9 @@
 
   /* things the assistant should not guess about: it says so and brings in the school */
   var UNSURE = [
-    [/ (instalment|installment|installments|instalments|part payment|part pay|pay in parts|pay in bits|pay small small|deposit|momo|mobile money|bank transfer|how do i pay|how can i pay|payment method|payment plan|discount|bargain|reduce the price) /, "I do not want to guess about payment arrangements, because the school decides that. The team can tell you exactly how it works:"],
+    [/ (instalment|installment|installments|instalments|part payment|part pay|pay in parts|pay in bits|pay small small|deposit|momo|mobile money|bank transfer|how do i pay|how can i pay|payment method|payment plan|discount|discounts|bargain|negotiate|negotiable|reduce the price) /, "Payment arrangements are agreed with the academy directly. For the full details, please contact the team:"],
     [/ (how old|age limit|minimum age|years old|too young|too old|under age|underage|age requirement) /, "You must be 18 or older to register with the academy. If your situation is different, the school can advise you:"],
-    [/ (refund|certificate|job placement|find me a job|employ|exam date|test date|driving test|own car|my car|automatic|manual gear|transmission|gear type|how many hours|how many lessons|how many days a week|lesson time|female instructor|woman instructor) /, "That is a good question, and I would rather not guess and give you wrong information. The school can answer it properly:"]
+    [/ (refund|certificate|job placement|find me a job|employ|exam date|test date|driving test|own car|my car|automatic|manual gear|transmission|gear type|how many hours|how many lessons|how many days a week|lesson time|female instructor|woman instructor) /, "Thank you for your question. For accurate details, please contact the academy directly:"]
   ];
 
   var SUGG = {
@@ -114,7 +114,7 @@
     duration: [["Fees", "How much are the fees?"], ["Class days", "When are classes?"], ["Register", "How do I register?"]],
     days: [["Fees", "How much are the fees?"], ["Location", "Where are you?"], ["Register", "How do I register?"]],
     location: [["Class days", "When are classes?"], ["Phone numbers", "What are your phone numbers?"], ["Register", "How do I register?"]],
-    register: [["Fees", "How much are the fees?"], ["Class days", "When are classes?"], ["Talk to the school", "I want to speak to someone"]]
+    register: [["Fees", "How much are the fees?"], ["Class days", "When are classes?"], ["Contact the academy", "I want to speak to someone"]]
   };
   var MAIN = [["Course fees", "How much are the fees?"], ["Driving classes", "Which licence classes do you teach?"], ["How long?", "How long is the course?"], ["How to register", "How do I register?"], ["Location", "Where are you?"]];
   var MONEY = ["fee", "classes"];
@@ -134,7 +134,7 @@
   function nm() { return ctx.name ? ", " + ctx.name : ""; }
   function timeGreet() { var h = new Date().getHours(); return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"; }
   function welcome(twi) { return (twi ? "Akwaaba" : timeGreet()) + (ctx.name ? ", " + ctx.name : "") + "! Welcome to Gracious Pearl Driving Academy in Takoradi. I can help with fees, licence classes, class days, how long the course is and how to register. What would you like to know?"; }
-  var OPEN = ["Sure. ", "Of course. ", "Happy to help. ", "Good question. ", ""];
+  var OPEN = ["", "", "Certainly. ", ""];
   function polish(t, topic, pre) {
     if (pre || /^(Yes|Sure|Of course|We are|Hello)/.test(t) || !topic) return t;
     var o = pick(OPEN); return o + t;
@@ -147,11 +147,11 @@
 
   function respond(raw) {
     var q = norm(raw), wc = words(q), prefix = "";
-    if (wc === 0) return R("I did not catch that. Could you type your question again?");
+    if (wc === 0) return R("I did not receive a question. Please type it again.");
     // 1. is it a person?
     if (/ (are you|r you|is this|am i talking to|am i chatting with) (a |an |the )?(bot|robot|real|human|person|ai|machine|computer|automated|chatbot|real person) /.test(q))
-      return handoff("I am an automated assistant, not a person, but I can answer most questions straight away. If you would like a real person, here is how to reach the team:");
-    if (HUMAN.test(raw)) return handoff("Of course. Please reach the school directly:");
+      return handoff("I am the academy's automated assistant and can answer most questions straight away. To speak with a member of the team, please use one of the options below:");
+    if (HUMAN.test(raw)) return handoff("Certainly. You can reach the academy directly here:");
     // 2. name
     var nmm = raw.match(/\b(?:my name is|my name's|call me|me ne|this is)\s+([A-Za-z][A-Za-z'-]{1,19})\b/i) || (wc <= 3 ? raw.match(/\b(?:i am|i'm|im)\s+([A-Za-z][A-Za-z'-]{1,19})\s*[.!]?$/i) : null);
     if (nmm && !/^(interested|looking|here|new|a|an|the|student|planning|ready|from|in|not|so|just|very|still|trying|wanting|want|going|thinking|calling|writing|asking|sorry|fine|good|well|okay|ok|happy|confused|late|please|learning|driving|searching|coming|living|working|unable|about|too)$/i.test(nmm[1])) {
@@ -170,20 +170,20 @@
     }
     // 4. small talk
     if (/ (how are you|how r you|how do you do|hows it going|how is it going|how you dey|how far|wassup|whats up|how are things|how was your day) /.test(q) && wc <= 7)
-      return R(pick(["I am doing well, thank you for asking. How can I help you today?", "All good here, thank you. What would you like to know about the academy?"]), { chips: MAIN });
+      return R(pick(["I am well, thank you. How may I help you today?", "I am well, thank you. What would you like to know about the academy?"]), { chips: MAIN });
     if (/ (who are you|your name|what is your name|whats your name|who am i talking to|who is this) /.test(q) && wc <= 7)
-      return R("I am Pearl, the academy's automated assistant. I can answer questions about courses, fees, class days and registration, and I will point you to the team for anything else.", { chips: MAIN });
+      return R("I am the Gracious Pearl Driving Academy assistant. I can answer questions about courses, fees, class days and registration, and I will direct you to the team for anything else.", { chips: MAIN });
     if (wc <= 5 && / (thanks|thank you|thank|thankyou|medaase|appreciate|cheers) /.test(q))
-      return R(pick(["You are welcome" + nm() + ". If you have another question, just ask.", "My pleasure" + nm() + ". Anything else you would like to know?", "Glad to help" + nm() + ". You can also call {phone1} or WhatsApp {whatsapp} any time."]));
+      return R(pick(["You are welcome" + nm() + ". If you have another question, just ask.", "My pleasure" + nm() + ". Is there anything else you would like to know?", "You are most welcome" + nm() + ". You can also call {phone1} or WhatsApp {whatsapp} at any time."]));
     if (wc <= 5 && / (bye|goodbye|good night|goodnight|see you|see you later|take care|talk later) /.test(q))
       return R("Thank you for visiting Gracious Pearl Driving Academy" + nm() + ". Take care, and we hope to see you soon.");
     if (wc <= 4 && /^ (nice|great|good|cool|wow|awesome|amazing|beautiful|lovely|good job|well done) /.test(q))
-      return R("Thank you, that is kind of you. Is there anything else you would like to know?");
+      return R("Thank you. Is there anything else you would like to know?");
     if (/^ (no|nope|nothing|no thanks|nothing else|nope thanks|that is all|thats all|thats all thanks|i am fine|im fine|no thank you) $/.test(q))
       return R("No problem" + nm() + ". If you think of anything else, just ask. You can also call {phone1} or WhatsApp {whatsapp} any time.");
     if (/^ (yes|yeah|yep|yea|sure|ok|okay|alright|yoo|oky|k|noted|go ahead|please|ok then|alright then|yes please) $/.test(q)) {
       if (ctx.offer === "register") { ctx.offer = null; var rm = match("how do i register"); if (rm) return R(rm.a, { topic: "register" }); }
-      return R("Great. What would you like to know? You can ask about fees, class days, how long the course is or how to register.", { chips: MAIN });
+      return R("What would you like to know? You can ask about fees, class days, course length or how to register.", { chips: MAIN });
     }
     // 5. things it should not guess
     for (var u = 0; u < UNSURE.length; u++) if (UNSURE[u][0].test(q)) return handoff(UNSURE[u][1], { ask: raw });
@@ -217,27 +217,41 @@
     // 8. not sure
     ctx.misses++;
     if (ctx.misses === 1 && wc <= 7)
-      return R(prefix + pick(["Hmm, I am not sure I understood that. Could you say it another way? You can ask about fees, class days, course length or how to register.", "I want to be sure I give you the right answer. Could you rephrase that? I can help with fees, licence classes, class days and registration."]), { chips: MAIN });
+      return R(prefix + pick(["I want to make sure I give you the correct information. Could you rephrase your question? I can help with fees, licence classes, class days and registration.", "I did not quite understand that. Could you rephrase it? I can help with fees, licence classes, class days, course length and registration."]), { chips: MAIN });
     ctx.misses = 0;
-    return handoff("That is a good question, and I would rather not guess and give you wrong information. Please speak to the team directly, they will gladly help:", { ask: raw });
+    return handoff("Thank you for your question. For more information, please contact the academy directly on WhatsApp or by phone:", { ask: raw });
   }
 
   /* ----- UI ----- */
-  var root, panel, log, form, input, launcher, chipsEl;
+  var root, panel, log, form, input, launcher, chipsEl, tease, stEl;
+  function seen() { try { return sessionStorage.getItem("gp_tease") === "1"; } catch (e) { return false; } }
+  function showTease() { if (!panel.hidden || seen()) return; tease.hidden = false; setTimeout(function () { hideTease(false); }, 12000); }
+  function hideTease(remember) { tease.hidden = true; if (remember) { try { sessionStorage.setItem("gp_tease", "1"); } catch (e) {} } }
+  /* opening hours (Ghana time is GMT all year): Mon-Fri 8:00-17:00, Sat 9:00-17:00, Sun 12:30-17:00 */
+  function openNow() {
+    var d = new Date(), day = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes();
+    var from = day === 0 ? 750 : day === 6 ? 540 : 480, to = 1020;
+    return m >= from && m < to;
+  }
+  function statusText() { return openNow() ? "Academy open now. Replies instantly." : "Academy closed now. Replies instantly."; }
   function build() {
     root = document.createElement("div"); root.className = "cb-root";
     root.innerHTML =
-      '<button class="cb-launch" type="button" aria-label="Open chat assistant" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Ask us</span></button>' +
+      '<div class="cb-tease" hidden><button type="button" class="cb-tx" aria-label="Dismiss">&times;</button><span>Need help choosing a course? Ask us.</span></div><button class="cb-launch" type="button" aria-label="Open chat assistant" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Ask us</span></button>' +
       '<section class="cb-panel" role="dialog" aria-label="Chat with the academy assistant" hidden>' +
-        '<header><div><b>Pearl, the academy assistant</b><small>Automated assistant. Replies instantly.</small></div><button type="button" class="cb-x" aria-label="Close chat">&times;</button></header>' +
+        '<header><img class="cb-av" src="img/favicon.png" alt="" width="40" height="40"><div class="cb-ht"><b>Gracious Pearl Assistant</b><small class="cb-st">Automated assistant. Replies instantly.</small></div><button type="button" class="cb-x" aria-label="Close chat">&times;</button></header>' +
         '<div class="cb-log" aria-live="polite"></div>' +
         '<div class="cb-chips"></div>' +
-        '<form class="cb-form" autocomplete="off"><input type="text" maxlength="200" placeholder="Type your question" aria-label="Your question"><button type="submit" aria-label="Send">&#10148;</button></form>' +
+        '<form class="cb-form" autocomplete="off"><input type="text" maxlength="200" placeholder="Type your question" aria-label="Your question" enterkeyhint="send"><button type="submit" aria-label="Send">&#10148;</button></form><p class="cb-note">Automated assistant. Please do not share passwords or payment details here.</p>' +
       '</section>';
     document.body.appendChild(root);
     launcher = root.querySelector(".cb-launch"); panel = root.querySelector(".cb-panel"); log = root.querySelector(".cb-log");
     form = root.querySelector("form"); input = form.querySelector("input"); chipsEl = root.querySelector(".cb-chips");
     setChips(MAIN);
+    tease = root.querySelector(".cb-tease"); stEl = root.querySelector(".cb-st");
+    tease.querySelector("span").onclick = function () { toggle(true); };
+    tease.querySelector(".cb-tx").onclick = function (e) { e.stopPropagation(); hideTease(true); };
+    setTimeout(showTease, 9000);
     launcher.onclick = function () { toggle(panel.hidden); };
     root.querySelector(".cb-x").onclick = function () { toggle(false); };
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) toggle(false); });
@@ -249,9 +263,10 @@
     chipsEl.scrollLeft = 0;
   }
   function toggle(open) {
+    hideTease(true); if (stEl) stEl.textContent = statusText();
     if (open && !tracked) { tracked = true; if (window.GP_TRACK) window.GP_TRACK("a_chat"); }
     panel.hidden = !open; launcher.setAttribute("aria-expanded", open ? "true" : "false"); root.classList.toggle("open", open);
-    if (open) { if (!log.children.length) bot(welcome(false)); setTimeout(function () { input.focus(); }, 50); }
+    if (open) { if (!log.children.length) bot(welcome(false)); setTimeout(function () { input.focus(); }, 50); } else if (launcher) { setTimeout(function () { launcher.focus(); }, 0); }
   }
   function add(cls, html) { var d = document.createElement("div"); d.className = "cb-m " + cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
   function bot(text) { return add("bot", esc(fill(text)).replace(/\n/g, "<br>")); }
@@ -260,7 +275,7 @@
     var who = ctx.name ? "My name is " + ctx.name + ". " : "";
     var q = question ? 'My question: "' + String(question).slice(0, 140) + '". ' : "";
     var msg = encodeURIComponent("Hello Gracious Pearl Driving Academy, I was chatting on your website. " + who + q + "I would like to ask about your driving school.");
-    add("bot card", '<b>Talk to the school</b>' +
+    add("bot card", '<b>Contact the academy</b>' +
       '<a class="cb-b cb-wa" href="https://wa.me/' + wa + '?text=' + msg + '" target="_blank" rel="noopener">Chat on WhatsApp ' + esc(pretty(c.whatsapp)) + '</a>' +
       '<a class="cb-b" href="tel:+' + intl(c.phone1) + '">Call ' + esc(pretty(c.phone1)) + '</a>' +
       '<a class="cb-b" href="tel:+' + intl(c.phone2) + '">Call ' + esc(pretty(c.phone2)) + '</a>' +
@@ -278,13 +293,13 @@
     if (!echoed) add("me", esc(text));
     if (!started) { started = true; timer = setTimeout(function () {
       if (handed) return;
-      bot("Thank you for chatting with us. For a faster answer, please speak to the school directly. They will gladly help you.");
+      bot("Thank you for your questions. For personal assistance, please contact the academy directly.");
       card();
     }, HANDOFF_MS); }
     if (busy) { queue.push(text); return; }
     busy = true;
     var r;
-    try { r = respond(text); } catch (e) { r = handoff("Sorry, something went wrong on my side. Please speak to the team directly:", { ask: text }); }
+    try { r = respond(text); } catch (e) { r = handoff("Sorry, something went wrong. Please contact the academy directly:", { ask: text }); }
     var parts = r.parts.slice(); if (r.parts2) parts = parts.concat(r.parts2);
     speak(parts, 0, function () {
       if (r.handoff) card(r.ask);

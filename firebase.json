@@ -43,16 +43,32 @@
         "source": "**",
         "headers": [
           {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-co+2s1UGic+Ufgoq97nLxuCHjT/VfL/dR5/V6chMRQ8=' 'sha256-Ysl5SxfM6nXj1rLBmQ8Ypm9hMMNZDM3p2Qhlrq10EOA=' 'sha256-WfTCISM7K1x0+weoXERAnHnXHC0RknaLYD0xfDB7+8c=' 'sha256-d32aH8ZTipcjacKl3EHC9Kl15pynp43PDq3cz1e6nkg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://www.google.com; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.gstatic.com; frame-src https://gracious-pearl-website.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+          },
+          {
+            "key": "Strict-Transport-Security",
+            "value": "max-age=31536000"
+          },
+          {
             "key": "X-Content-Type-Options",
             "value": "nosniff"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "SAMEORIGIN"
           },
           {
             "key": "Referrer-Policy",
             "value": "strict-origin-when-cross-origin"
           },
           {
-            "key": "X-Frame-Options",
-            "value": "SAMEORIGIN"
+            "key": "Permissions-Policy",
+            "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+          },
+          {
+            "key": "Cross-Origin-Opener-Policy",
+            "value": "same-origin-allow-popups"
           }
         ]
       }

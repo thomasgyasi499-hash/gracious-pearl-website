@@ -101,3 +101,9 @@ PASSWORD
 
 DASHBOARD AS AN APP
 The dashboard (/admin) can be installed on phones and computers: sign in, open Settings, and use "Install as an app". Files: public/admin/manifest.webmanifest, public/admin-sw.js, public/img/admin-*.png.
+
+
+VERSION 2 CHANGES (December 2026)
+  - Tested at widths from 320px to 1920px, phones, tablets, laptops and wide screens: no sideways scrolling.
+  - Larger tap areas on touch screens, tidier headline and machine photos, WhatsApp icon fixed in Contact.
+  - Chat assistant: more professional wording, shows if the academy is open, polite hand-over to WhatsApp and phone, bottom-sheet layout on phones.

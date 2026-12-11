@@ -415,7 +415,7 @@ section[id]{scroll-margin-top:80px}
 .cb-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--surface)}
 .cb-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:0 16px;height:44px;font:16px var(--body);background:var(--bg);color:var(--ink)}
 .cb-form button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--signal);color:#04170d;font-size:18px;cursor:pointer}
-@media (max-width:560px){.cb-panel{width:calc(100vw - 20px);height:min(86dvh,640px);right:-6px}}
+
 @media (prefers-reduced-motion:reduce){.cb-m.typing i{animation:none}}
 
 /* footer: brand and contact only */
@@ -726,3 +726,74 @@ footer.site .legal a{text-underline-offset:3px}
 .ceo-role{margin:4px 0 0;padding-bottom:14px;border-bottom:2px solid var(--gold);color:var(--gold);font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
 .ceo-lead{margin:16px 0 0;line-height:1.7}
 .ceo-lead + .ceo-lead{margin-top:14px}
+
+
+/* ===== Responsive and chat polish (v2) =====
+   Breakpoints used on this site: 560px (phone), 700px (large phone), 860px, 980px (tablet), 1200px (wide). */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,svg,video{max-width:100%}
+.hero2 h1,.hcontent h1,h2{text-wrap:balance}
+.hero2 .lead,.sub,.lede{text-wrap:pretty}
+/* WhatsApp row uses the WhatsApp icon (set in markup) */
+.info .row a,.info .row span{overflow-wrap:anywhere}
+.info .row a[href^="mailto:"]{font-size:.95em}
+/* machine photos: same frame for every course */
+.cph{background:#eef3ef}
+.cph img{width:100%;height:100%;object-fit:cover}
+.cph img[src*="excavator"],.cph img[src*="crane"],.cph img[src*="tipper"],.cph img[src*="forklift"]{object-fit:contain;padding:6px 10px}
+/* touch targets: at least 44px on touch screens */
+@media (pointer:coarse){
+  .hlink,.nav a,.info .row a,footer.site a,.faq summary,.chips button,.lic a,.cb-chips button{min-height:44px}
+  .hlink,.info .row a,footer.site .fcontact a,footer.site .cols a{display:inline-flex;align-items:center}
+  .info .row a{padding-block:6px}
+  footer.site .cols li{margin-block:2px}
+  .cb-chips button{padding:10px 15px}
+}
+/* very small phones */
+@media (max-width:360px){
+  .wrap{padding-inline:14px}
+  .btn{padding-inline:16px}
+  .courses.three,.howrow,.lic{grid-template-columns:1fr}
+  .cb-panel header b{font-size:.95rem}
+}
+/* large screens: keep line length and images under control */
+@media (min-width:1600px){
+  .wrap{max-width:1320px}
+  .hero2 h1{font-size:4.4rem}
+}
+/* landscape phones */
+@media (max-height:480px) and (orientation:landscape){
+  .hero2{min-height:0;padding-block:28px 80px}
+  .cb-panel{height:calc(100dvh - 24px)}
+}
+/* ----- chat assistant ----- */
+.cb-launch{min-height:54px;box-shadow:0 14px 30px -10px rgba(0,0,0,.55),0 0 0 3px rgba(255,255,255,.55)}
+.cb-launch:hover{filter:brightness(1.05)}
+.cb-panel{border-radius:18px;max-height:calc(100dvh - 24px)}
+.cb-panel header{align-items:center;gap:12px;background:linear-gradient(135deg,var(--forest),#0e5c3b)}
+.cb-panel header .cb-ht{flex:1;min-width:0}
+.cb-av{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:contain;padding:3px;flex:none}
+.cb-panel header small{display:block;opacity:.9;font-size:.76rem;margin-top:1px}
+.cb-st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#42d27c;margin-right:6px;vertical-align:middle}
+.cb-m{font-size:.95rem;line-height:1.5}
+.cb-m.bot{box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.cb-chips{flex-wrap:nowrap;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.cb-note{margin:0;padding:6px 14px 10px;font-size:.72rem;line-height:1.35;color:var(--muted);text-align:center;background:var(--surface)}
+.cb-form input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.cb-tease{position:absolute;right:0;bottom:68px;width:max-content;max-width:min(260px,calc(100vw - 32px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:12px 34px 12px 14px;font-size:.92rem;line-height:1.4;box-shadow:0 14px 34px -12px rgba(0,0,0,.45);cursor:pointer}
+.cb-tease[hidden]{display:none}
+.cb-tx{position:absolute;top:4px;right:4px;width:28px;height:28px;border:0;background:transparent;color:var(--muted);font-size:18px;line-height:1;border-radius:50%;cursor:pointer}
+.cb-root.open .cb-tease{display:none}
+@media (max-width:560px){
+  .cb-root{right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .cb-launch span{display:none}.cb-launch{width:56px;padding:0;justify-content:center}
+  .cb-panel{position:fixed;left:0;right:0;bottom:0;width:100%;height:min(88dvh,680px);border-radius:18px 18px 0 0;border-width:1px 0 0}
+  .cb-form{padding-bottom:10px}
+  .cb-note{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:no-preference){.cb-panel:not([hidden]){animation:cbin .22s ease-out}@keyframes cbin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+
+.nb{display:inline-block}
+/* WebP images: the <picture> wrapper takes no space, so image styles apply as before */
+picture{display:contents}
+picture>source{display:none}

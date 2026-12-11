@@ -91,6 +91,11 @@
     box.innerHTML = list.map(function (x, i) {
       return "<details" + (i === 0 ? " open" : "") + "><summary>" + esc(x.q) + "</summary><p>" + esc(x.a) + "</p></details>";
     }).join("");
+    // keep Google's FAQ data the same as the FAQ the dashboard shows
+    var ld = document.getElementById("faq-ld");
+    if (ld) ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: list.map(function (x) {
+      return { "@type": "Question", name: String(x.q), acceptedAnswer: { "@type": "Answer", text: String(x.a) } };
+    }) }).replace(/</g, "\\u003c");
   }
 
   function showInstructors(list) {

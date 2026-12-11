@@ -41,6 +41,9 @@ Plain **HTML, CSS and JavaScript** (no framework), **Firebase Hosting**, **Cloud
 
 - **Security:** Firestore security rules decide who can do what. Visitors can read the public content, and they can create enquiries and registrations; the rules check each field's name, type and length. Visitor counters can only go up by 1. Only accounts listed as administrators can read enquiries and registrations or change content. Nobody can make themselves an administrator from the website, and everything not listed in the rules is denied.
 - **Free-plan design:** the site runs on the Firebase Spark (free) plan. Photos are compressed in the browser and stored in Firestore, so no paid storage is needed. Visitor statistics are stored as daily totals, with no personal data.
+- **Security headers:** a strict Content-Security-Policy (scripts only from the site and Firebase, inline scripts pinned by hash), HSTS, X-Frame-Options, Permissions-Policy and Cross-Origin-Opener-Policy, set in `firebase.json`.
+- **Fast on mobile data:** the page photos are served as WebP in three sizes (480, 960 and 1440 px), so phones download only what they need, with JPEG fallbacks for older browsers.
+- **Search:** structured data marks it as a driving school with opening hours and contacts, and the FAQ is published for Google in a format that stays in sync with the dashboard.
 - **Privacy:** no third-party analytics or advertising scripts. Visits made while signed in to the dashboard aren't counted.
 
 ## Project structure
